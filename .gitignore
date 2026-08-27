@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+langfuse_data/
+*.log
+FILINGLENS_BUILD_LOG.md
+FILINGLENS_FINAL_PLAN.md
+FILINGLENS_PHASES.md
