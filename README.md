@@ -28,7 +28,7 @@ gpt-oss-120b's lower per-query cost. Full write-up, category breakdown, and
 worked examples: [`docs/model_benchmark.md`](docs/model_benchmark.md) and
 [`docs/experiments/04_model_benchmark.md`](docs/experiments/04_model_benchmark.md).
 
-## Phase 0 setup (Days 1-2)
+## Setup
 
 1. **Python env**
    ```
@@ -48,27 +48,24 @@ worked examples: [`docs/model_benchmark.md`](docs/model_benchmark.md) and
    Open http://localhost:3000, create an account + project (first run only), then copy
    its API keys into `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY` in `.env`.
 
-4. **Day 1 — fetch a filing + tokenizer mini-lab**
+4. **Ingest filings and ask a question**
    ```
-   .venv\Scripts\python scripts\day1_fetch_filing.py
-   .venv\Scripts\python scripts\day1_tiktoken_lab.py
+   .venv\Scripts\python scripts\day5_batch_ingest.py
+   .venv\Scripts\python scripts\day11_grounded_qa.py
    ```
-
-5. **Day 2 — tracer bullet**
-   ```
-   .venv\Scripts\python scripts\day2_tracer_bullet.py
-   ```
-   Checkpoint: the trace should appear in the Langfuse UI with token count and latency.
 
 ## Layout
 
 ```
-src/filinglens/       # library code
+src/filinglens/
   edgar/              # SEC EDGAR client + rate limiter
-  embeddings.py        # bge-small-en-v1.5 wrapper
-  vectorstore.py        # Qdrant helpers
-  llm/groq_client.py       # Groq calls (llama-3.3-70b-versatile), traced to Langfuse
-scripts/               # one script per day's checkpoint
-data/raw/              # downloaded filings (gitignored)
-docs/experiments/      # write-ups for the 6 checkpoint experiments
+  ingestion/          # HTML parser, three chunking strategies, metadata tagging
+  index/              # bge-small-en-v1.5 embedder, Qdrant store, hybrid retriever
+  generation/         # grounded QA prompt, citation + refusal enforcement
+  memory/             # long-term (Qdrant) and episodic memory
+  evals/              # RAGAS metrics, LLM-as-judge, golden set, retrieval metrics
+  llm/                # Groq client, traced to Langfuse
+scripts/              # ingestion, retrieval, eval, and benchmark entry points
+data/                 # chunks, eval results, raw filings (gitignored)
+docs/experiments/     # write-ups for each checkpoint experiment
 ```
